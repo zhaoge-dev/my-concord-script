@@ -1086,9 +1086,9 @@ function buildNodeGroups(filteredProxies, customProxies) {
       createNodeGroup(nodeGroupDef.name, nodeGroupDef.icon, proxyNamesByNodeGroup[nodeGroupDef.name]),
     );
 
-  if (otherProxyNames.length > 0) {
-    generatedNodeGroups.push(...createNodeGroup('其他节点', `${iconBaseUrl}WorldMap.svg`, otherProxyNames));
-  }
+  // if (otherProxyNames.length > 0) {
+  //   generatedNodeGroups.push(...createNodeGroup('其他节点', `${iconBaseUrl}WorldMap.svg`, otherProxyNames));
+  // }
 
   return generatedNodeGroups;
 }
