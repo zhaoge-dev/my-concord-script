@@ -20,44 +20,44 @@ const ruleOptionsEnable = {
 
   // 以下为分流策略配置
   FCM: true, // GoogleFCM服务
-  YouTube: true, // YouTube视频平台
-  Google: true, // Google服务
-  AI: true, // 国外AI服务
-  GitHub: true, // GitHub代码托管平台
+  YouTube: false, // YouTube视频平台
+  Google: false, // Google服务
+  AI: false, // 国外AI服务
+  GitHub: false, // GitHub代码托管平台
   Microsoft: true, // Microsoft服务
   Apple: true, // Apple服务
-  Telegram: true, // Telegram通讯软件
-  Steam: true, // Steam游戏平台
-  TikTok: true, // TikTok视频平台
-  Twitter: true, // Twitter社交平台
-  Reddit: true, // Reddit论坛
-  Meta: true, // Meta服务
-  Line: true, // Line通讯软件
-  Netflix: true, // Netflix视频平台
-  Emby: true, // Emby媒体服务
-  PikPak: true, // PikPak网盘服务
-  Spotify: true, // Spotify音乐服务
-  Crypto: true, // 加密货币相关服务
-  PayPal: true, // PayPal支付服务
-  Patreon: true, // Patreon创作者赞助平台
-  EHentai: true, // E-Hentai网站
+  Telegram: false, // Telegram通讯软件
+  Steam: false, // Steam游戏平台
+  TikTok: false, // TikTok视频平台
+  Twitter: false, // Twitter社交平台
+  Reddit: false, // Reddit论坛
+  Meta: false, // Meta服务
+  Line: false, // Line通讯软件
+  Netflix: false, // Netflix视频平台
+  Emby: false, // Emby媒体服务
+  PikPak: false, // PikPak网盘服务
+  Spotify: false, // Spotify音乐服务
+  Crypto: false, // 加密货币相关服务
+  PayPal: false, // PayPal支付服务
+  Patreon: false, // Patreon创作者赞助平台
+  EHentai: false, // E-Hentai网站
   AdBlock: true, // 广告拦截
 
   // 地区策略组
-  香港: true, // 香港地区策略组
-  日本: true, // 日本地区策略组
-  美国: true, // 美国地区策略组
-  新加坡: true, // 新加坡地区策略组
-  台湾: true, // 台湾地区策略组
+  香港: false, // 香港地区策略组
+  日本: false, // 日本地区策略组
+  美国: false, // 美国地区策略组
+  新加坡: false, // 新加坡地区策略组
+  台湾: false, // 台湾地区策略组
   韩国: false, // 韩国地区策略组
 
   // 以下为非分流策略配置
   极简国内外分流模式: false, // 是否启用极简国内外分流模式
-  生成地区自动选择组: true, // 是否生成地区自动选择策略组
+  生成地区自动选择组: false, // 是否生成地区自动选择策略组
   生成地区智能选择组: true, // 是否生成地区智能选择策略组
   隐藏地区手动选择组: false, // 是否隐藏地区手动选择策略组
-  生成高低倍率组: true, // 是否生成低倍率/高倍率策略组
-  生成家宽节点组: true, // 是否生成家宽（住宅/原生 IP）节点策略组
+  生成高低倍率组: false, // 是否生成低倍率/高倍率策略组
+  生成家宽节点组: false, // 是否生成家宽（住宅/原生 IP）节点策略组
   分流组添加所有节点: false, // 是否为分流策略组添加所有节点
   过滤低倍率节点: false, // 是否过滤低倍率节点
   过滤高倍率节点: false, // 是否过滤高倍率节点
@@ -82,6 +82,12 @@ const prefixRules = [
   'RULE-SET,nvidia_cn,直连',
   'RULE-SET,apple_cn,直连',
   'RULE-SET,microsoft_cn,直连',
+
+  'RULE-SET,chinacompanyip,直连',
+  'RULE-SET,googlecn,直连',
+  'RULE-SET,cnmedia,直连',
+  'RULE-SET,steamcn,直连',
+
   'DOMAIN-SUFFIX,codelife.cc,直连',
   'DOMAIN-SUFFIX,itab.link,直连',
   'DOMAIN-SUFFIX,lenovo.com,直连',
@@ -91,7 +97,7 @@ const prefixRules = [
   'DOMAIN-SUFFIX,igpsport.com,直连',
   'DOMAIN-SUFFIX,windowsupdate.com,直连',
   'DOMAIN-SUFFIX,maic.chat,直连',
-  
+
   // 国内应用直连
   'PROCESS-NAME,OneDrive.exe,直连',
   'PROCESS-NAME,PhoneExperienceHost.exe,直连',
@@ -333,6 +339,12 @@ const baseRuleProviders = {
     path: './ruleset/cn_ip.mrs',
   },
 
+  //补充规则集
+  chinacompanyip: { type: 'http', behavior: 'classical', url: 'https://norules.oss-cn-shanghai.aliyuncs.com/data/ChinaCompanyIp.yaml', path: './ruleset/cn/ChinaCompanyIp.yaml', interval: 86400 },
+  googlecn: { type: 'http', behavior: 'classical', url: 'https://norules.oss-cn-shanghai.aliyuncs.com/data/GoogleCN.yaml', path: './ruleset/cn/GoogleCN.yaml', interval: 86400 },
+  cnmedia: { type: 'http', behavior: 'classical', url: 'https://norules.oss-cn-shanghai.aliyuncs.com/data/Media.yaml', path: './ruleset/cn/Media.yaml', interval: 86400 },
+  steamcn: { type: 'http', behavior: 'classical', url: 'https://norules.oss-cn-shanghai.aliyuncs.com/data/SteamCN.yaml', path: './ruleset/cn/SteamCN.yaml', interval: 86400 },
+
   // --- 代理规则集 ---
 
   'geolocation-!cn': {
@@ -473,7 +485,6 @@ const serviceConfigs = [
   {
     name: 'AI',
     baseOption: selectBaseOption,
-    defaultSelected: '美国',
     providers: {
       ai: {
         ...domainRuleProviderBase,
@@ -1168,11 +1179,11 @@ function buildFunctionalGroups(filteredProxies, generatedNodeGroups, customInfo)
   const chainGroup =
     chainEnabled && customNodeGroup
       ? {
-          ...selectBaseOption,
-          name: dialerProxyName,
-          proxies: filteredProxyNames,
-          icon: `${iconBaseUrl}Bypass.svg`,
-        }
+        ...selectBaseOption,
+        name: dialerProxyName,
+        proxies: filteredProxyNames,
+        icon: `${iconBaseUrl}Bypass.svg`,
+      }
       : null;
 
   if (minimalModeEnabled) {
@@ -1245,7 +1256,7 @@ function buildFunctionalGroups(filteredProxies, generatedNodeGroups, customInfo)
   functionalGroups.push({
     ...selectBaseOption,
     name: '默认代理',
-    proxies: [...selectNodeGroupNames, ...baseGroupNames, ...customNodeGroupNames],
+    proxies: [...baseGroupNames, ...selectNodeGroupNames, ...customNodeGroupNames],
     icon: `${iconBaseUrl}Proxy.svg`,
   });
 
@@ -1261,13 +1272,13 @@ function buildFunctionalGroups(filteredProxies, generatedNodeGroups, customInfo)
       : svc.reject
         ? ['REJECT', 'REJECT-DROP', 'PASS']
         : [
-            '默认代理',
-            ...customNodeGroupNames,
-            ...baseGroupNames,
-            ...selectNodeGroupNames,
-            ...(addAllNodesToServiceGroupsEnabled ? allProxyNames : []),
-            ...(svc.direct ? ['直连'] : []),
-          ];
+          '默认代理',
+          ...customNodeGroupNames,
+          ...baseGroupNames,
+          ...selectNodeGroupNames,
+          ...(addAllNodesToServiceGroupsEnabled ? allProxyNames : []),
+          ...(svc.direct ? ['直连'] : []),
+        ];
 
     const selected = functionalGroupProxies.includes(svc.defaultSelected) ? svc.defaultSelected : undefined;
 
@@ -1286,6 +1297,12 @@ function buildFunctionalGroups(filteredProxies, generatedNodeGroups, customInfo)
     proxies: ['默认代理', '直连', ...selectNodeGroupNames],
     icon: `${iconBaseUrl}Stack.svg`,
   });
+
+  const manualGroupIndex = functionalGroups.findIndex((g) => g.name === '手动选择');
+  if (manualGroupIndex > 0) {
+    const [manualGroup] = functionalGroups.splice(manualGroupIndex, 1);
+    functionalGroups.unshift(manualGroup);
+  }
 
   const directGroup = {
     ...selectBaseOption,
@@ -2301,7 +2318,7 @@ function buildDnsAndHostsConfig(config, filteredProxies) {
   const matchedPolicyDomains = Object.keys(nodeDomainPolicies);
   const proxyServerPolicy =
     proxyDomains.size === matchedPolicyDomains.length &&
-    matchedPolicyDomains.every((domain) => proxyDomains.has(domain.toLowerCase()))
+      matchedPolicyDomains.every((domain) => proxyDomains.has(domain.toLowerCase()))
       ? simplifyDomainPolicy(nodeDomainPolicies)
       : nodeDomainPolicies;
 
@@ -2348,10 +2365,10 @@ function buildDnsAndHostsConfig(config, filteredProxies) {
     'services.googleapis.cn': 'services.googleapis.com',
 
     // 屏蔽哔哩哔哩PCDN，解决访问视频/直播卡顿问题
-    '+.mcdn.bilivideo.com': ['0.0.0.0'],
-    '+.mcdn.bilivideo.cn': ['0.0.0.0'],
-    '+.edge.mountaintoys.cn': ['0.0.0.0'],
-    '+.h2.smtcdns.net': ['0.0.0.0'],
+    // '+.mcdn.bilivideo.com': ['0.0.0.0'],
+    // '+.mcdn.bilivideo.cn': ['0.0.0.0'],
+    // '+.edge.mountaintoys.cn': ['0.0.0.0'],
+    // '+.h2.smtcdns.net': ['0.0.0.0'],
   };
 
   return { dns, hosts, proxies: mappedProxies };
@@ -2431,12 +2448,25 @@ function main(config) {
 
   newConfig['tun'] = {
     enable: true,
+    mtu: 1500,
+    stack: 'mixed',
+    'dns-mode': 'hijack',
     'auto-route': true,
     'strict-route': true,
     'auto-detect-interface': true,
     'congestion-controller': 'bbr',
     'dns-hijack': ['any:53', 'tcp://any:53'],
   };
+
+  newConfig['sniffer'] = Object.assign({}, config['sniffer'], {
+    enable: true,
+    'parse-pure-ip': true,
+    sniff: {
+      HTTP: { ports: [80, '8080-8880'] },
+      QUIC: { ports: [443, 8443] },
+      TLS: { ports: [443, 8443] },
+    },
+  });
 
   newConfig['proxies'] = [...mappedProxies, ...customProxies, ...directProxies];
   newConfig['proxy-groups'] = [
