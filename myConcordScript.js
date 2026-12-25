@@ -84,7 +84,6 @@ const prefixRules = [
   'RULE-SET,microsoft_cn,直连',
 
   'RULE-SET,chinacompanyip,直连',
-  'RULE-SET,googlecn,直连',
   'RULE-SET,cnmedia,直连',
   'RULE-SET,steamcn,直连',
 
@@ -341,7 +340,6 @@ const baseRuleProviders = {
 
   //补充规则集
   chinacompanyip: { type: 'http', behavior: 'classical', url: 'https://norules.oss-cn-shanghai.aliyuncs.com/data/ChinaCompanyIp.yaml', path: './ruleset/cn/ChinaCompanyIp.yaml', interval: 86400 },
-  googlecn: { type: 'http', behavior: 'classical', url: 'https://norules.oss-cn-shanghai.aliyuncs.com/data/GoogleCN.yaml', path: './ruleset/cn/GoogleCN.yaml', interval: 86400 },
   cnmedia: { type: 'http', behavior: 'classical', url: 'https://norules.oss-cn-shanghai.aliyuncs.com/data/Media.yaml', path: './ruleset/cn/Media.yaml', interval: 86400 },
   steamcn: { type: 'http', behavior: 'classical', url: 'https://norules.oss-cn-shanghai.aliyuncs.com/data/SteamCN.yaml', path: './ruleset/cn/SteamCN.yaml', interval: 86400 },
 
