@@ -2494,6 +2494,7 @@ function main(config) {
 
   newConfig['tun'] = {
     enable: true,
+    mtu: 1500,
     stack: 'mips',
     'auto-route': true,
     'strict-route': true,
