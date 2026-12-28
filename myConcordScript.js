@@ -2426,7 +2426,7 @@ function main(config) {
 
   newConfig['tun'] = {
     enable: true,
-    mtu: 1500,
+    mtu: 9000,
     'auto-route': true,
     'strict-route': true,
     'auto-detect-interface': true,
