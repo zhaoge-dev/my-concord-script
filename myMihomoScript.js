@@ -100,6 +100,8 @@ const prefixRules = [
   'DOMAIN-SUFFIX,windowsupdate.com,直连',
   'DOMAIN-SUFFIX,maic.chat,直连',
 
+  'DOMAIN,dictionary.cambridge.org,直连',
+
   // 国内应用直连
   'PROCESS-NAME,OneDrive.exe,直连',
   'PROCESS-NAME,PhoneExperienceHost.exe,直连',
